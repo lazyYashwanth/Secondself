@@ -1,0 +1,8 @@
+{
+  "id": "2a218e92-c4ca-4515-ae7d-df269ddf90df",
+  "timestamp": "2026-07-27T07:13:32Z",
+  "source_type": "text",
+  "source_origin": "cli",
+  "title": null,
+  "raw_content": "Week 2 autonomous librarian goals: auto-classify notes into PARA folders (Projects, Areas, Resources, Archives) using llama3 via Ollama, and auto-link via cosine similarity using sentence-transformers (specifically all-MiniLM-L6-v2)."
+}

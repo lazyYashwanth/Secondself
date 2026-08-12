@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecondSelf Knowledge Graph</title>
+  <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #0f1419;
+      color: #e7ecf1;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid #243041;
+      background: #151c24;
+    }
+    header h1 { font-size: 1.1rem; font-weight: 600; }
+    header p { font-size: 0.85rem; color: #9aa8b8; margin-top: 0.25rem; }
+    #legend {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      color: #c5d0db;
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    #network {
+      flex: 1;
+      min-height: 0;
+      background: #0f1419;
+    }
+    #status {
+      padding: 0.75rem 1.25rem;
+      font-size: 0.85rem;
+      color: #ffb454;
+      background: #151c24;
+      border-top: 1px solid #243041;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SecondSelf Knowledge Graph</h1>
+    <p>Drag nodes, zoom, and hover to explore linked notes.</p>
+    <div id="legend"></div>
+  </header>
+  <div id="network"></div>
+  <div id="status"></div>
+
+  <script>
+    const CATEGORY_COLORS = {
+      Projects:  { background: "#3b82f6", border: "#2563eb", highlight: { background: "#60a5fa", border: "#3b82f6" } },
+      Areas:     { background: "#22c55e", border: "#16a34a", highlight: { background: "#4ade80", border: "#22c55e" } },
+      Resources: { background: "#f59e0b", border: "#d97706", highlight: { background: "#fbbf24", border: "#f59e0b" } },
+      Archives:  { background: "#94a3b8", border: "#64748b", highlight: { background: "#cbd5e1", border: "#94a3b8" } },
+    };
+
+    function showStatus(message) {
+      const status = document.getElementById("status");
+      status.textContent = message;
+      status.style.display = "block";
+    }
+
+    function buildLegend(categories) {
+      const legend = document.getElementById("legend");
+      legend.innerHTML = "";
+      categories.forEach((category) => {
+        const colors = CATEGORY_COLORS[category] || CATEGORY_COLORS.Resources;
+        const item = document.createElement("div");
+        item.className = "legend-item";
+        item.innerHTML = `<span class="legend-dot" style="background:${colors.background}"></span>${category}`;
+        legend.appendChild(item);
+      });
+    }
+
+    function buildTooltip(node) {
+      const tags = Array.isArray(node.tags) && node.tags.length
+        ? node.tags.join(", ")
+        : "none";
+      const summary = node.summary || "No summary available.";
+      return `<b>${node.label}</b><br><br>${summary}<br><br><b>Tags:</b> ${tags}`;
+    }
+
+    function renderGraph(graph) {
+      const categories = [...new Set(graph.nodes.map((node) => node.category))].sort();
+      buildLegend(categories);
+
+      const nodes = new vis.DataSet(
+        graph.nodes.map((node) => {
+          const colors = CATEGORY_COLORS[node.category] || CATEGORY_COLORS.Resources;
+          return {
+            id: node.id,
+            label: node.label,
+            title: buildTooltip(node),
+            color: colors,
+            font: { color: "#f8fafc", size: 14 },
+          };
+        })
+      );
+
+      const edges = new vis.DataSet(
+        graph.edges.map((edge, index) => ({
+          id: index,
+          from: edge.from,
+          to: edge.to,
+          color: { color: "#475569", highlight: "#94a3b8" },
+          width: 1.5,
+          smooth: { type: "continuous" },
+        }))
+      );
+
+      const container = document.getElementById("network");
+      const network = new vis.Network(
+        container,
+        { nodes, edges },
+        {
+          physics: {
+            stabilization: { iterations: 150 },
+            barnesHut: {
+              gravitationalConstant: -8000,
+              springLength: 140,
+              springConstant: 0.04,
+            },
+          },
+          interaction: {
+            hover: true,
+            tooltipDelay: 120,
+            navigationButtons: true,
+            keyboard: true,
+          },
+          nodes: {
+            shape: "dot",
+            size: 18,
+            borderWidth: 2,
+          },
+        }
+      );
+
+      network.once("stabilizationIterationsDone", () => {
+        network.setOptions({ physics: { enabled: false } });
+      });
+    }
+
+    async function loadGraph() {
+      try {
+        const response = await fetch("graph.json");
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const graph = await response.json();
+        renderGraph(graph);
+      } catch (error) {
+        showStatus(
+          "Could not load graph.json. Run build_graph.py, then start a local server: " +
+          "python -m http.server 8000 and open http://localhost:8000/graph_view.html"
+        );
+        console.error(error);
+      }
+    }
+
+    loadGraph();
+  </script>
+</body>
+</html>

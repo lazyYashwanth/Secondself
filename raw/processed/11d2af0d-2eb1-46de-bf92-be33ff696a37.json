@@ -1,0 +1,8 @@
+{
+  "id": "11d2af0d-2eb1-46de-bf92-be33ff696a37",
+  "timestamp": "2026-07-27T07:14:04Z",
+  "source_type": "text",
+  "source_origin": "cli",
+  "title": null,
+  "raw_content": "Week 4 oracle goals: build ask.py RAG interface that queries sentence-transformers and feeds local llama3 context, package in Streamlit, deploy to streamlit community cloud."
+}

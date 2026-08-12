@@ -1,0 +1,180 @@
+{
+  "nodes": [
+    {
+      "id": "23729992-00c5-4fb8-a483-e7520f0ca57f",
+      "label": "ProblemStatement.md",
+      "category": "Projects",
+      "summary": "End-to-end system to capture, classify, and link notes with AI-powered graph visualization and natural language search.",
+      "tags": [
+        "secondself",
+        "ai second brain"
+      ]
+    },
+    {
+      "id": "87be6d05-2bd0-4e4e-874c-d6e0f96e9b85",
+      "label": "ImplementationPlan.md",
+      "category": "Projects",
+      "summary": "Phase-wise execution of the SecondSelf personal AI knowledge brain, tailored entirely to a 100% free and local/open-source technology stack.",
+      "tags": [
+        "implementation plan",
+        "secondself",
+        "personal ai knowledge brain"
+      ]
+    },
+    {
+      "id": "28e75de6-6e8e-4c4e-9dd8-0aa5c1485892",
+      "label": "Week 3 Cartographer Goals",
+      "category": "Projects",
+      "summary": "Work on Week 3 cartographer goals: building a node-edge graph and exporting it to graph.json.",
+      "tags": [
+        "cartographer",
+        "node-edge graph",
+        "streamlit"
+      ]
+    },
+    {
+      "id": "11d2af0d-2eb1-46de-bf92-be33ff696a37",
+      "label": "Week 4 Oracle Goals",
+      "category": "Projects",
+      "summary": "Building an RAG interface for ask.py using sentence-transformers and llama3 context, packaged in Streamlit and deployed to the Streamlit community cloud.",
+      "tags": [
+        "rag",
+        "ask.py",
+        "streamlit",
+        "llama"
+      ]
+    },
+    {
+      "id": "568dd525-a9a5-4794-a7c7-810ea2034d8a",
+      "label": "As We May Think - Wikipedia",
+      "category": "Resources",
+      "summary": "A 1945 essay by Vannevar Bush that has been described as visionary and influential, anticipating many aspects of information society.",
+      "tags": [
+        "vannevar bush",
+        "memex",
+        "as we may think",
+        "science",
+        "technology"
+      ]
+    },
+    {
+      "id": "7d399351-b4ff-4089-b4c2-0ad99ffde2ac",
+      "label": "Daily Notes",
+      "category": "Resources",
+      "summary": "Random notes and reminders for daily tasks",
+      "tags": [
+        "shopping",
+        "planning"
+      ]
+    },
+    {
+      "id": "cb8e4281-e6c7-4b7e-92ab-2e7e53f46c1e",
+      "label": "dummy.pdf",
+      "category": "Resources",
+      "summary": "A dummy PDF file with no specific project or area association.",
+      "tags": []
+    },
+    {
+      "id": "9b195eaf-3c63-4875-85b6-3ea16a96e8e1",
+      "label": "Example Domain",
+      "category": "Resources",
+      "summary": "Example domain for documentation purposes.",
+      "tags": [
+        "example",
+        "domain"
+      ]
+    },
+    {
+      "id": "1b6ac1db-a066-41cf-8d0e-f200d69e41c0",
+      "label": "Memex - Wikipedia",
+      "category": "Resources",
+      "summary": "An article about the memex, a hypothetical electromechanical device for interacting with microform documents, described by Vannevar Bush in 1945.",
+      "tags": [
+        "hypertext",
+        "memex",
+        "vannevar bush"
+      ]
+    },
+    {
+      "id": "ab058dca-6e56-41b9-82d5-6bf970249844",
+      "label": "httpbin.org",
+      "category": "Resources",
+      "summary": "Excerpt from Herman Melville's novel Moby-Dick, describing the character of Perth, an old blacksmith.",
+      "tags": [
+        "herman melville",
+        "moby-dick"
+      ]
+    },
+    {
+      "id": "0d2ea1bf-ddbe-44ed-ac09-734b19ba5601",
+      "label": "Welcome to Python.org",
+      "category": "Resources",
+      "summary": "The official Python website, featuring documentation, tutorials, and resources for learning and using the language.",
+      "tags": [
+        "python",
+        "programming language"
+      ]
+    },
+    {
+      "id": "1d422d27-65da-40d5-bc28-f74b9d741f47",
+      "label": "Architecture.md",
+      "category": "Resources",
+      "summary": "SecondSelf is a self-organizing personal AI 'Second Brain' that turns captured unstructured information into a structured, auto-linked knowledge graph.",
+      "tags": [
+        "secondself",
+        "self-organizing ai",
+        "knowledge graph"
+      ]
+    },
+    {
+      "id": "2d15e5cd-99fd-4114-b5a6-64ff87ac36b2",
+      "label": "Coding Interview Patterns Nail Your Next Coding Interview (Alex Xu, Shaun Gunawardane) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+      "category": "Resources",
+      "summary": "No summary available.",
+      "tags": []
+    },
+    {
+      "id": "2a218e92-c4ca-4515-ae7d-df269ddf90df",
+      "label": "Week 2 Autonomous Librarian Goals",
+      "category": "Resources",
+      "summary": "A note on organizing notes using PARA folders and AI-powered linking",
+      "tags": [
+        "autonomous librarian",
+        "note-taking",
+        "organization"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "23729992-00c5-4fb8-a483-e7520f0ca57f",
+      "to": "1d422d27-65da-40d5-bc28-f74b9d741f47",
+      "type": "auto-link"
+    },
+    {
+      "from": "23729992-00c5-4fb8-a483-e7520f0ca57f",
+      "to": "2a218e92-c4ca-4515-ae7d-df269ddf90df",
+      "type": "auto-link"
+    },
+    {
+      "from": "87be6d05-2bd0-4e4e-874c-d6e0f96e9b85",
+      "to": "23729992-00c5-4fb8-a483-e7520f0ca57f",
+      "type": "auto-link"
+    },
+    {
+      "from": "87be6d05-2bd0-4e4e-874c-d6e0f96e9b85",
+      "to": "1d422d27-65da-40d5-bc28-f74b9d741f47",
+      "type": "auto-link"
+    },
+    {
+      "from": "568dd525-a9a5-4794-a7c7-810ea2034d8a",
+      "to": "1b6ac1db-a066-41cf-8d0e-f200d69e41c0",
+      "type": "auto-link"
+    },
+    {
+      "from": "1d422d27-65da-40d5-bc28-f74b9d741f47",
+      "to": "2a218e92-c4ca-4515-ae7d-df269ddf90df",
+      "type": "auto-link"
+    }
+  ]
+}
